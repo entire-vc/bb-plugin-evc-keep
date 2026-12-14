@@ -1,0 +1,98 @@
+{
+  "name": "bb-plugin-evc-keep",
+  "version": "0.1.0",
+  "private": false,
+  "type": "module",
+  "license": "Apache-2.0",
+  "author": "Entire VC",
+  "description": "Keep metadata and delivery requests in BB.",
+  "homepage": "https://github.com/entire-vc/bb-plugin-evc-keep#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/entire-vc/bb-plugin-evc-keep.git"
+  },
+  "bugs": {
+    "url": "https://github.com/entire-vc/bb-plugin-evc-keep/issues"
+  },
+  "keywords": [
+    "bb",
+    "bb-plugin",
+    "keep",
+    "secrets",
+    "delivery"
+  ],
+  "files": [
+    "assets",
+    "dist",
+    "src",
+    "LICENSE",
+    "PLUGIN_OVERVIEW.md",
+    "README.md",
+    "SECURITY.md"
+  ],
+  "engines": {
+    "bb": ">=0.50.1",
+    "bbPluginSdk": "0.6.157",
+    "node": ">=22.19.0"
+  },
+  "bb": {
+    "name": "Keep",
+    "description": "Keep metadata and delivery requests.",
+    "server": "./src/server.ts",
+    "app": "./src/app.tsx",
+    "branding": {
+      "icon": "./assets/icon.svg",
+      "experimental_icons": {
+        "keep": "./assets/icon.svg"
+      }
+    }
+  },
+  "bbMarketplace": {
+    "category": "security"
+  },
+  "scripts": {
+    "build": "bb plugin build .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:contract": "vitest run test/contract.test.ts",
+    "test:leak": "vitest run test/leak.test.ts test/delivery-transport-leak.test.ts test/host-mapping-leak.test.ts",
+    "test:schema": "vitest run test/schema.test.ts",
+    "test:schema:red": "node --test scripts/schema-red.test.mjs && node scripts/schema-red.mjs",
+    "test:connect": "node scripts/module-test.mjs connection",
+    "test:connect:red": "node scripts/module-test.mjs connection --red",
+    "test:inventory": "node scripts/module-test.mjs inventory",
+    "test:inventory:red": "node scripts/module-test.mjs inventory --red",
+    "test:delivery": "node scripts/module-test.mjs delivery",
+    "test:delivery:red": "node scripts/module-test.mjs delivery --red",
+    "test:thread": "node scripts/module-test.mjs thread",
+    "test:thread:red": "node scripts/module-test.mjs thread --red",
+    "test:tools": "node scripts/module-test.mjs tools",
+    "test:tools:red": "node scripts/module-test.mjs tools --red",
+    "test:connection": "node scripts/module-test.mjs connection",
+    "test:connection:red": "node scripts/module-test.mjs connection --red",
+    "test:mapping": "node scripts/module-test.mjs mapping",
+    "test:mapping:red": "node scripts/module-test.mjs mapping --red",
+    "test:delivery-transport": "vitest run test/delivery-transport.test.ts test/delivery-transport-leak.test.ts",
+    "test:delivery-transport:red": "node scripts/delivery-transport-red.mjs",
+    "test:live": "bash scripts/run-live-integration.sh"
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@get-bb/plugin-sdk": "0.6.157",
+    "@playwright/test": "1.56.1",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/react": "16.3.3",
+    "@types/node": "22.20.7",
+    "@types/react": "19.3.3",
+    "better-sqlite3": "12.8.0",
+    "cron-parser": "5.5.0",
+    "hono": "4.13.16",
+    "jsdom": "26.1.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "5.9.3",
+    "vitest": "3.2.7"
+  }
+}
